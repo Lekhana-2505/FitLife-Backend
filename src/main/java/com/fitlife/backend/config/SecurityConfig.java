@@ -57,7 +57,6 @@ public class SecurityConfig {
                     "/api/auth/signup",
                     "/api/auth/login"
                 ).permitAll()
-
                 .requestMatchers(
                     "/api/auth/me",
                     "/api/auth/logout",
@@ -69,7 +68,6 @@ public class SecurityConfig {
                     "/api/measurements/**",
                     "/api/challenge/**"
                 ).authenticated()
-
                 .anyRequest().permitAll()
             );
 
@@ -81,8 +79,11 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
+        configuration.setAllowedOriginPatterns(
+            List.of(
+                "http://localhost:5173",
+                "https://*.vercel.app"
+            )
         );
 
         configuration.setAllowedMethods(
